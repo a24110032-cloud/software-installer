@@ -1,0 +1,16 @@
+services:
+  scylladb:
+    image: scylladb/scylla
+    container_name: scylladb
+
+    ports:
+      - "9042:9042"
+
+    command: --smp 1 --memory 750M --overprovisioned 1
+    restart: unless-stopped
+
+    volumes:
+      - scylla_data:/var/lib/scylla
+
+volumes:
+  scylla_data:

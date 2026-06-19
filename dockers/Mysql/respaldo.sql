@@ -58,7 +58,7 @@ CREATE TABLE `detalle_pedido` (
   KEY `fk_detalle_producto` (`id_producto`),
   CONSTRAINT `fk_detalle_pedido` FOREIGN KEY (`id_pedido`) REFERENCES `pedidos` (`id_pedido`) ON DELETE CASCADE,
   CONSTRAINT `fk_detalle_producto` FOREIGN KEY (`id_producto`) REFERENCES `productos` (`id_producto`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -67,6 +67,7 @@ CREATE TABLE `detalle_pedido` (
 
 LOCK TABLES `detalle_pedido` WRITE;
 /*!40000 ALTER TABLE `detalle_pedido` DISABLE KEYS */;
+INSERT INTO `detalle_pedido` VALUES (1,1,22,1,2500.00);
 /*!40000 ALTER TABLE `detalle_pedido` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -110,7 +111,7 @@ DROP TABLE IF EXISTS `pedidos`;
 CREATE TABLE `pedidos` (
   `id_pedido` int NOT NULL AUTO_INCREMENT,
   `id_comprador` int NOT NULL,
-  `id_vendedor` int NOT NULL,
+  `id_vendedor` int DEFAULT NULL,
   `fecha` datetime DEFAULT CURRENT_TIMESTAMP,
   `total` decimal(10,2) NOT NULL,
   `estado` enum('pendiente','pagado','en_camino','entregado','cancelado') DEFAULT 'pendiente',
@@ -119,7 +120,7 @@ CREATE TABLE `pedidos` (
   KEY `fk_pedido_vendedor` (`id_vendedor`),
   CONSTRAINT `fk_pedido_comprador` FOREIGN KEY (`id_comprador`) REFERENCES `usuarios` (`id_usuario`),
   CONSTRAINT `fk_pedido_vendedor` FOREIGN KEY (`id_vendedor`) REFERENCES `usuarios` (`id_usuario`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -128,6 +129,7 @@ CREATE TABLE `pedidos` (
 
 LOCK TABLES `pedidos` WRITE;
 /*!40000 ALTER TABLE `pedidos` DISABLE KEYS */;
+INSERT INTO `pedidos` VALUES (1,2,2,'2026-06-19 18:55:30',2500.00,'entregado');
 /*!40000 ALTER TABLE `pedidos` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -148,7 +150,7 @@ CREATE TABLE `productos` (
   PRIMARY KEY (`id_producto`),
   KEY `fk_productos_categorias` (`id_categoria`),
   CONSTRAINT `fk_productos_categorias` FOREIGN KEY (`id_categoria`) REFERENCES `categorias` (`id_categoria`)
-) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=25 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -157,7 +159,7 @@ CREATE TABLE `productos` (
 
 LOCK TABLES `productos` WRITE;
 /*!40000 ALTER TABLE `productos` DISABLE KEYS */;
-INSERT INTO `productos` VALUES (1,'Trek Marlin 5','Bicicleta de montaa',12000.00,10,1),(3,'Specialized Rockhopper','Bicicleta MTB profesional',18500.00,6,1),(4,'Giant Talon 3','Bicicleta para senderos y montaa',14500.00,8,1),(5,'Trek Domane AL 2','Bicicleta de ruta ligera',22000.00,5,2),(6,'Specialized Allez','Bicicleta de ruta deportiva',19500.00,4,2),(7,'Giant Contend 1','Bicicleta para carretera',21000.00,3,2),(8,'Benotto Urban','Bicicleta urbana para ciudad',6500.00,15,3),(9,'Mercurio City Bike','Bicicleta cmoda para transporte diario',7200.00,12,3),(10,'BMX Freestyle Pro','Bicicleta BMX para trucos',8500.00,7,4),(11,'Mongoose Legion L60','BMX profesional',9800.00,5,4),(12,'E-Bike Volt X','Bicicleta elctrica de largo alcance',35000.00,3,5),(13,'Turbo Vado SL','Bicicleta elctrica premium',42000.00,2,5),(14,'Bicicleta Infantil Rayo','Bicicleta para nios de 6 a 10 aos',4200.00,10,6),(15,'Bicicleta Infantil Estrella','Bicicleta infantil con ruedas auxiliares',3800.00,8,6),(16,'Casco Giro Register','Casco de proteccin para ciclismo',1200.00,25,7),(17,'Casco Bell Spark','Casco ligero para montaa',1500.00,18,7),(18,'Guantes Fox Ranger','Guantes para ciclismo de montaa',650.00,30,8),(19,'Luz Delantera USB','Luz LED recargable para bicicleta',450.00,40,9),(20,'Llanta Maxxis Ardent','Llanta para bicicleta de montaa',950.00,20,10),(21,'Kit Herramientas BikePro','Juego de herramientas para mantenimiento',850.00,15,12);
+INSERT INTO `productos` VALUES (1,'Trek Marlin 5','Bicicleta de montaa',12000.00,10,1),(3,'Specialized Rockhopper','Bicicleta MTB profesional',18500.00,6,1),(4,'Giant Talon 3','Bicicleta para senderos y montaa',14500.00,8,1),(5,'Trek Domane AL 2','Bicicleta de ruta ligera',22000.00,5,2),(6,'Specialized Allez','Bicicleta de ruta deportiva',19500.00,4,2),(7,'Giant Contend 1','Bicicleta para carretera',21000.00,3,2),(8,'Benotto Urban','Bicicleta urbana para ciudad',6500.00,15,3),(9,'Mercurio City Bike','Bicicleta cmoda para transporte diario',7200.00,12,3),(10,'BMX Freestyle Pro','Bicicleta BMX para trucos',8500.00,7,5),(11,'Mongoose Legion L60','BMX profesional',9800.00,5,1),(12,'E-Bike Volt X','Bicicleta elctrica de largo alcance',35000.00,3,5),(13,'Turbo Vado SL','Bicicleta elctrica premium',42000.00,2,5),(14,'Bicicleta Infantil Rayo','Bicicleta para nios de 6 a 10 aos',4200.00,10,6),(15,'Bicicleta Infantil Estrella','Bicicleta infantil con ruedas auxiliares',3800.00,8,6),(16,'Casco Giro Register','Casco de proteccin para ciclismo',1200.00,25,7),(17,'Casco Bell Spark','Casco ligero para montaa',1500.00,18,7),(18,'Guantes Fox Ranger','Guantes para ciclismo de montaa',650.00,30,8),(19,'Luz Delantera USB','Luz LED recargable para bicicleta',450.00,40,9),(20,'Llanta Maxxis Ardent','Llanta para bicicleta de montaa',950.00,20,10),(21,'Kit Herramientas BikePro','Juego de herramientas para mantenimiento',850.00,15,12),(22,'Disco','Freno de disco',2500.00,49,4),(23,'Calcomania','FOX',50.00,1357,6);
 /*!40000 ALTER TABLE `productos` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -199,4 +201,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-06-16 19:49:26
+-- Dump completed on 2026-06-19 19:51:47
